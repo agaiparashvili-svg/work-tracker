@@ -1,17 +1,20 @@
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v1');
+const { onDocumentCreated } = require('firebase-functions/v2/firestore');
 const admin = require('firebase-admin');
 const nodemailer = require('nodemailer');
 
 admin.initializeApp();
 const db = admin.firestore();
 
-const GMAIL_USER = (functions.config().gmail || {}).user || '';
-const GMAIL_PASS_CONFIG = (functions.config().gmail || {}).pass || '';
+// functions.config() აღარ მუშაობს (გაუქმდა) — ამიტომ მომხმარებელი პირდაპირ წერია,
+// პაროლი კი იკითხება Firestore-დან: settings/emailConfig.gmailPass
+const GMAIL_USER = 'a.gaiparashvili@gmail.com';
+const GMAIL_PASS_CONFIG = '';
 
 const REPORT_EMAILS = [
   'a.gaiparashvili@lopotaresort.com',
   'a.akhalmosulishvili@lopotaresort.com',
-  'a.tsikhelashvili@lopotaresort.com'
+  'misho.kishoshvili@gmail.com'
 ];
 
 async function getTransporter() {
@@ -311,7 +314,8 @@ exports.dailyBoilerReport = functions
     const list = await getInspections(24);
     const date = new Date(Date.now()+4*3600000).toISOString().slice(0,10);
     const html = buildInspectionsHtml('🔥 საქვაბის შემოწმების დღიური შეჯამება', list, `${date} · ბოლო 24 საათი`);
-    await transporter.sendMail({
+    const t = await getTransporter();
+    await t.sendMail({
       from: `"საქვაბის შემოწმება" <${GMAIL_USER}>`,
       to: REPORT_EMAILS.join(', '),
       subject: `🔥 საქვაბის შემოწმება — ${date}`,
@@ -320,3 +324,30 @@ exports.dailyBoilerReport = functions
     console.log(`Daily boiler report sent: ${list.length} inspections`);
     return null;
   });
+
+
+// ── 6. FCM push (pushQueue → ტელეფონი/ბრაუზერი) ──────────
+exports.sendPushNotification = onDocumentCreated(
+  { document: 'pushQueue/{docId}', region: 'europe-west1' },
+  async (event) => {
+    const data = event.data && event.data.data();
+    if (!data || data.sent) return;
+    const { token, title, body, toUid } = data;
+    if (!token) return;
+    const message = {
+      token,
+      notification: { title, body },
+      android: { priority: 'high', notification: { sound: 'default', channelId: 'worktrack_tasks', priority: 'high', defaultSound: true, vibrateTimingsMillis: [0,200,100,200] } },
+      apns: { payload: { aps: { sound: 'default', badge: 1, contentAvailable: true } }, headers: { 'apns-priority': '10' } },
+      webpush: { headers: { Urgency: 'high' }, notification: { title, body, icon: 'https://agaiparashvili-svg.github.io/work-tracker/icon-192.png', vibrate: [200,100,200], requireInteraction: true, tag: 'worktrack-task', renotify: true } },
+    };
+    try {
+      await admin.messaging().send(message);
+      await db.collection('pushQueue').doc(event.params.docId).update({ sent: true, sentAt: new Date().toISOString() });
+    } catch (err) {
+      if (err.code === 'messaging/invalid-registration-token' || err.code === 'messaging/registration-token-not-registered') {
+        if (toUid) await db.collection('users').doc(toUid).update({ fcmToken: null });
+      }
+    }
+  }
+);
