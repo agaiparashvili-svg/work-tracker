@@ -307,6 +307,43 @@
   .s-good{background:rgba(5,150,105,.1);color:#047857;border:1px solid rgba(5,150,105,.3);}
   .s-warn{background:rgba(217,119,6,.1);color:#b45309;border:1px solid rgba(217,119,6,.3);}
   .s-bad{background:rgba(220,38,38,.1);color:#b91c1c;border:1px solid rgba(220,38,38,.3);}
+
+  /* ===== NEW YEAR THEME (წაშლა: XMAS_ON = false ქვემოთ script-ში) ===== */
+  .xmas-ribbon{background:linear-gradient(90deg,#047857,#b91c1c,#047857);background-size:200% 100%;animation:xribbon 8s linear infinite;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 40px 7px 12px;position:relative;letter-spacing:.2px;}
+  .xmas-ribbon button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);border:0;color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;}
+  .xmas-brand{background:#fff;color:#047857;font-size:14px;font-weight:800;text-align:center;padding:5px 12px;letter-spacing:1.2px;border-bottom:1px solid var(--border);}
+  @keyframes xribbon{0%{background-position:0 0}100%{background-position:200% 0}}
+  body.xmas .topbar{position:relative;}
+  body.xmas .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:8px;pointer-events:none;
+    background:
+      radial-gradient(circle at 10px 3px,#ef4444 0 3px,transparent 3.5px) 0 0/40px 8px,
+      radial-gradient(circle at 20px 4px,#facc15 0 3px,transparent 3.5px) 0 0/40px 8px,
+      radial-gradient(circle at 30px 3px,#22c55e 0 3px,transparent 3.5px) 0 0/40px 8px;
+    animation:xblink 1.6s ease-in-out infinite;}
+  @keyframes xblink{0%,100%{opacity:1}50%{opacity:.35}}
+  #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90;}
+  #xmas-tree{position:fixed;left:14px;bottom:10px;width:190px;z-index:50;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18));}
+  #xmas-tree svg{width:100%;height:auto;display:block;overflow:visible;}
+  #xmas-close{position:fixed;left:14px;bottom:10px;z-index:51;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;cursor:pointer;opacity:.75;}
+  .xt-star{animation:xstar 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  @keyframes xstar{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px #fde047)}50%{transform:scale(1.18);filter:drop-shadow(0 0 10px #fde047)}}
+  .xt-orn{pointer-events:auto;cursor:pointer;transform-box:fill-box;transform-origin:50% -60%;animation:xsway 3.2s ease-in-out infinite;}
+  .xt-orn:nth-child(2n){animation-duration:2.6s;animation-delay:-.8s}
+  .xt-orn:nth-child(3n){animation-duration:3.8s;animation-delay:-1.6s}
+  @keyframes xsway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+  .xt-lamp{animation:xlamp 1.4s ease-in-out infinite;}
+  .xt-lamp:nth-child(2n){animation-delay:-.5s}
+  .xt-lamp:nth-child(3n){animation-delay:-.9s}
+  .xt-lamp:nth-child(5n){animation-delay:-.2s}
+  @keyframes xlamp{0%,100%{opacity:1}50%{opacity:.25}}
+  @media(max-width:700px){
+    #xmas-tree{width:92px;left:6px;bottom:6px}
+    #xmas-tree .xt-orn{pointer-events:none}
+    #xmas-close{left:6px;bottom:6px;width:20px;height:20px;font-size:10px;transform:translateY(-100px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .xt-star,.xt-orn,.xt-lamp,.xmas-ribbon,body.xmas .topbar::after{animation:none}
+  }
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -3458,6 +3495,139 @@ window.exportWriteoffsCSV = function() {
   notify('✓ Excel ჩამოიტვირთა!', 'success');
 };
 // ---- END INVENTORY ----
+</script>
+
+<!-- NEW YEAR THEME -->
+<canvas id="xmas-snow" style="display:none"></canvas>
+<div id="xmas-tree" style="display:none">
+<svg viewBox="0 0 200 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect x="88" y="222" width="24" height="34" rx="3" fill="#7c4a21"/>
+  <rect x="88" y="222" width="8" height="34" rx="3" fill="#92602f"/>
+  <ellipse cx="100" cy="258" rx="46" ry="6" fill="rgba(0,0,0,.18)"/>
+  <polygon points="100,112 28,232 172,232" fill="#14633a"/>
+  <polygon points="100,112 28,232 100,232" fill="#188049"/>
+  <polygon points="100,62 40,160 160,160" fill="#16723f"/>
+  <polygon points="100,62 40,160 100,160" fill="#1b9150"/>
+  <polygon points="100,22 54,104 146,104" fill="#188049"/>
+  <polygon points="100,22 54,104 100,104" fill="#20a35b"/>
+  <path d="M60 98 Q100 118 142 96" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M46 152 Q100 180 156 150" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M34 224 Q100 254 166 222" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g>
+    <circle class="xt-lamp" cx="74" cy="104" r="3.5" fill="#ef4444"/>
+    <circle class="xt-lamp" cx="100" cy="112" r="3.5" fill="#facc15"/>
+    <circle class="xt-lamp" cx="126" cy="106" r="3.5" fill="#60a5fa"/>
+    <circle class="xt-lamp" cx="62" cy="160" r="3.5" fill="#facc15"/>
+    <circle class="xt-lamp" cx="90" cy="172" r="3.5" fill="#ef4444"/>
+    <circle class="xt-lamp" cx="124" cy="170" r="3.5" fill="#22c55e"/>
+    <circle class="xt-lamp" cx="146" cy="158" r="3.5" fill="#60a5fa"/>
+    <circle class="xt-lamp" cx="52" cy="232" r="3.5" fill="#ef4444"/>
+    <circle class="xt-lamp" cx="82" cy="244" r="3.5" fill="#60a5fa"/>
+    <circle class="xt-lamp" cx="118" cy="244" r="3.5" fill="#facc15"/>
+    <circle class="xt-lamp" cx="150" cy="232" r="3.5" fill="#22c55e"/>
+  </g>
+  <g id="xt-orns">
+    <g class="xt-orn"><line x1="86" y1="70" x2="86" y2="78" stroke="#e5e7eb" stroke-width="1"/><circle cx="86" cy="84" r="6.5" fill="#ef4444"/><circle cx="84" cy="82" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="114" y1="80" x2="114" y2="88" stroke="#e5e7eb" stroke-width="1"/><circle cx="114" cy="94" r="6.5" fill="#3b82f6"/><circle cx="112" cy="92" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="70" y1="126" x2="70" y2="134" stroke="#e5e7eb" stroke-width="1"/><circle cx="70" cy="141" r="7" fill="#f59e0b"/><circle cx="68" cy="139" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="104" y1="128" x2="104" y2="138" stroke="#e5e7eb" stroke-width="1"/><circle cx="104" cy="145" r="7" fill="#a855f7"/><circle cx="102" cy="143" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="134" y1="124" x2="134" y2="132" stroke="#e5e7eb" stroke-width="1"/><circle cx="134" cy="139" r="7" fill="#ef4444"/><circle cx="132" cy="137" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="58" y1="186" x2="58" y2="194" stroke="#e5e7eb" stroke-width="1"/><circle cx="58" cy="201" r="7.5" fill="#3b82f6"/><circle cx="56" cy="199" r="2.2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="94" y1="196" x2="94" y2="204" stroke="#e5e7eb" stroke-width="1"/><circle cx="94" cy="211" r="7.5" fill="#ec4899"/><circle cx="92" cy="209" r="2.2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="128" y1="192" x2="128" y2="200" stroke="#e5e7eb" stroke-width="1"/><circle cx="128" cy="207" r="7.5" fill="#f59e0b"/><circle cx="126" cy="205" r="2.2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="156" y1="196" x2="156" y2="204" stroke="#e5e7eb" stroke-width="1"/><circle cx="156" cy="211" r="7" fill="#22d3ee"/><circle cx="154" cy="209" r="2" fill="rgba(255,255,255,.6)"/></g>
+    <g class="xt-orn"><line x1="40" y1="212" x2="40" y2="220" stroke="#e5e7eb" stroke-width="1"/><circle cx="40" cy="227" r="6.5" fill="#a855f7"/><circle cx="38" cy="225" r="2" fill="rgba(255,255,255,.6)"/></g>
+  </g>
+  <polygon class="xt-star" points="100,0 105,13 119,13 108,21 112,35 100,27 88,35 92,21 81,13 95,13" fill="#fde047" stroke="#f59e0b" stroke-width="1"/>
+</svg>
+</div>
+<button id="xmas-close" title="დამალვა" style="display:none">✕</button>
+
+<script>
+// ===== NEW YEAR THEME =====
+// 10 იანვრის შემდეგ ჩაწერე: const XMAS_ON = false;
+(function(){
+  const XMAS_ON = true;
+  if(!XMAS_ON) return;
+  let hidden=false;
+  try{ hidden = localStorage.getItem('xmasHidden')==='1'; }catch(e){}
+
+  document.body.classList.add('xmas');
+
+  // ribbon
+  const app=document.getElementById('app');
+  let ribbon=null;
+  try{ if(localStorage.getItem('xmasRibbon')!=='1'){
+    ribbon=document.createElement('div');
+    ribbon.innerHTML='<div class="xmas-ribbon">🎄 გილოცავთ ახალ წელს და შობას! ✨ <button title="დახურვა">✕</button></div><div class="xmas-brand">Lopota Lake &amp; Spa</div>';
+    ribbon.querySelector('button').onclick=function(){ribbon.remove();try{localStorage.setItem('xmasRibbon','1');}catch(e){}};
+    if(app) app.parentNode.insertBefore(ribbon,app);
+  }}catch(e){}
+
+  // logo
+  const logo=document.querySelector('.topbar-logo');
+  if(logo && logo.firstChild && logo.firstChild.nodeType===3){ logo.firstChild.nodeValue='🎄 '; }
+
+  const tree=document.getElementById('xmas-tree');
+  const closeBtn=document.getElementById('xmas-close');
+  const cv=document.getElementById('xmas-snow');
+  const colors=['#ef4444','#3b82f6','#f59e0b','#a855f7','#ec4899','#22d3ee','#22c55e','#fde047'];
+
+  // click on ornaments recolor
+  tree.querySelectorAll('.xt-orn').forEach(function(g){
+    g.addEventListener('click',function(){
+      const c=g.querySelectorAll('circle')[0];
+      const cur=c.getAttribute('fill');
+      let i=colors.indexOf(cur); i=(i+1)%colors.length;
+      c.setAttribute('fill',colors[i]);
+    });
+  });
+
+  let raf=null, flakes=[], ctx=null, W=0,H=0, running=false;
+  const mobile=window.matchMedia('(max-width:700px)').matches;
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function resize(){ W=cv.width=window.innerWidth; H=cv.height=window.innerHeight; }
+  function mk(initial){
+    return {x:Math.random()*W, y:initial?Math.random()*H:-10, r:1.5+Math.random()*3.2, vy:.5+Math.random()*1.1, vx:(Math.random()-.5)*.5, ph:Math.random()*6.28, sw:.4+Math.random()*.8};
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.ph+=.015; f.y+=f.vy; f.x+=f.vx+Math.sin(f.ph)*f.sw*.5;
+      if(f.y>H+10){ Object.assign(f,mk(false)); f.x=Math.random()*W; }
+      if(f.x>W+10) f.x=-10; if(f.x<-10) f.x=W+10;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283);
+      ctx.fillStyle='rgba(186,220,255,.95)'; ctx.fill();
+      ctx.lineWidth=.8; ctx.strokeStyle='rgba(96,150,210,.55)'; ctx.stroke();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function startSnow(){
+    if(running||reduce||mobile) return;
+    ctx=cv.getContext('2d'); resize();
+    flakes=[]; const n=Math.min(90,Math.round(W/16));
+    for(let i=0;i<n;i++) flakes.push(mk(true));
+    cv.style.display='block'; running=true; raf=requestAnimationFrame(frame);
+  }
+  function stopSnow(){ running=false; if(raf) cancelAnimationFrame(raf); cv.style.display='none'; }
+  window.addEventListener('resize',function(){ if(running) resize(); });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ if(raf) cancelAnimationFrame(raf); }
+    else if(running){ raf=requestAnimationFrame(frame); }
+  });
+
+  function show(){
+    tree.style.display='block';
+    if(!mobile){ closeBtn.style.display='block'; closeBtn.style.transform='translateY(-282px) translateX(168px)'; }
+    startSnow();
+  }
+  function hide(){
+    tree.style.display='none'; closeBtn.style.display='none'; stopSnow();
+  }
+  closeBtn.onclick=function(){ hide(); try{localStorage.setItem('xmasHidden','1');}catch(e){} };
+  if(!hidden) show();
+})();
 </script>
 </body>
 </html>
