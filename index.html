@@ -2917,7 +2917,9 @@ window.resetInspectPicker = function() {
   if (host) { host.style.display = 'none'; host.innerHTML = ''; }
   const picker = document.getElementById('inspect-picker');
   if (picker) picker.style.display = 'block';
-  renderObjGrid();
+  try { renderObjGrid(); } catch(err) { console.error('renderObjGrid', err); }
+  window.scrollTo({ top:0, behavior:'auto' });
+  const mainEl = document.querySelector('.main, .content, main'); if (mainEl && mainEl.scrollTo) mainEl.scrollTo({ top:0, behavior:'auto' });
 };
 function renderObjGrid() {
   const grid = document.getElementById('obj-grid');
@@ -3170,12 +3172,15 @@ window.submitInspection = async function() {
       if (u.t === 'chiller' && pressure !== null && (pressure < CHILLER_P_MIN || pressure > CHILLER_P_MAX)) row.pressureOut = true;
       equipment.push(row);
     }
+    if (window.__insBusy) return;
+    window.__insBusy = true;
+    try {
     const snap2 = await getDoc(doc(db, 'users', currentUser.uid));
     const ud2 = snap2.data();
     const n2 = new Date();
     const date2 = `${n2.getFullYear()}-${String(n2.getMonth()+1).padStart(2,'0')}-${String(n2.getDate()).padStart(2,'0')}`;
     const time2 = `${String(n2.getHours()).padStart(2,'0')}:${String(n2.getMinutes()).padStart(2,'0')}`;
-    try {
+    {
       if (inspectImgs.length) notify('⏳ სურათები იტვირთება...', 'info');
       const imageUrls2 = [];
       for (const img of inspectImgs) {
@@ -3191,7 +3196,9 @@ window.submitInspection = async function() {
       });
       notify('✓ შემოწმება გაიგზავნა!', 'success');
       resetInspectPicker();
+    }
     } catch(ex) { notify('შეცდომა: ' + ex.message, 'error'); }
+    finally { window.__insBusy = false; }
     return;
   }
 
@@ -3244,7 +3251,8 @@ function listenMyInspections() {
   onSnapshot(qy, snap => {
     const all = snap.docs.map(d => ({ id:d.id, ...d.data() }));
     myInspections = all.filter(x => x.workerId === currentUser.uid);
-    populateInspectFilters(); renderObjGrid(); renderInspectionsView();
+    try { renderObjGrid(); } catch(err) { console.error(err); }
+    try { populateInspectFilters(); renderInspectionsView(); } catch(err) { console.error(err); }
   }, () => {});
 }
 function listenAllInspections() {
