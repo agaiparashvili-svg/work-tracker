@@ -308,6 +308,12 @@
   .s-warn{background:rgba(217,119,6,.1);color:#b45309;border:1px solid rgba(217,119,6,.3);}
   .s-bad{background:rgba(220,38,38,.1);color:#b91c1c;border:1px solid rgba(220,38,38,.3);}
 
+
+  /* ── boiler units (v2) ── */
+  .unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;}
+  .unit-grid input.unit-bad,input.unit-bad{border-color:#dc2626;background:rgba(220,38,38,.06);}
+  .unit-hint{font-size:12px;font-weight:700;color:#dc2626;margin-top:8px;min-height:0;}
+
   /* ===== NEW YEAR THEME (წაშლა: XMAS_ON = false ქვემოთ script-ში) ===== */
   .xmas-ribbon{background:linear-gradient(90deg,#047857,#b91c1c,#047857);background-size:200% 100%;animation:xribbon 8s linear infinite;color:#fff;font-size:13px;font-weight:700;text-align:center;padding:7px 40px 7px 12px;position:relative;letter-spacing:.2px;}
   .xmas-ribbon button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);border:0;color:#fff;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;}
@@ -2872,29 +2878,35 @@ window.submitTaskUpdate = async function(redirectId, userName, supervisorId) {
 //  BOILER INSPECTION (ცხელი წყალი + ჩილერი)
 // ════════════════════════════════════════════════════════
 const INSPECT_OBJECTS = [
-  { id:'k1',  name:'პირველი კორპუსი', type:'both' },
-  { id:'k23', name:'2-3 კორპუსი',      type:'both' },
-  { id:'k4',  name:'4 კორპუსი',        type:'both' },
-  { id:'k5',  name:'5 კორპუსი',        type:'both' },
-  { id:'k6',  name:'6 კორპუსი',        type:'both' },
-  { id:'k7',  name:'7 კორპუსი',        type:'both' },
-  { id:'k8',  name:'8 კორპუსი',        type:'both' },
-  { id:'k9',  name:'9 კორპუსი',        type:'both' },
-  { id:'k10', name:'10 კორპუსი',       type:'both' },
-  { id:'k11', name:'11 კორპუსი',       type:'wateronly' },
-  { id:'k12', name:'12 კორპუსი',       type:'both' },
-  { id:'k13', name:'13 კორპუსი',       type:'both' },
-  { id:'k14', name:'14 კორპუსი',       type:'both' },
-  { id:'k15', name:'15 კორპუსი',       type:'both' },
-  { id:'k16', name:'16 კორპუსი',       type:'both' },
-  { id:'ike',      name:'იკე',         type:'both' },
-  { id:'jimi',     name:'ჯიმი',        type:'both' },
-  { id:'jazi',     name:'ჯაზი',        type:'both' },
-  { id:'cafe',     name:'კაფეტერია',   type:'wateronly' },
-  { id:'shveduri', name:'შვედური',     type:'both' },
-  { id:'ovali',    name:'ოვალი',       type:'both' },
-  { id:'shato',    name:'შატო',        type:'both' },
-  { id:'a',        name:'ა',           type:'both' },
+  { id:'k1', name:'პირველი კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი'}] },
+  { id:'k23', name:'2-3 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'k4', name:'4 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'}] },
+  { id:'k5', name:'5 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'}] },
+  { id:'k6', name:'6 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k7', name:'7 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k8', name:'8 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'}] },
+  { id:'k9', name:'9 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hb4',t:'heat',l:'გათბ. ქვაბი #4'},{k:'hb5',t:'heat',l:'გათბ. ქვაბი #5'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k10', name:'10 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k11', name:'11 კორპუსი', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'}] },
+  { id:'k12', name:'12 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k13', name:'13 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k14', name:'14 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k15', name:'15 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'k16', name:'16 კორპუსი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'ch3',t:'chiller',l:'ჩილერი #3'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'kakhuri', name:'კახური', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'ovali', name:'ოვალი', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'dining', name:'დაინინგი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'},{k:'ahu1',t:'ahu',l:'AHU #1 (ჰაერმ. დანადგარი)'},{k:'ahu2',t:'ahu',l:'AHU #2 (ჰაერმ. დანადგარი)'},{k:'ahu3',t:'ahu',l:'AHU #3 (ჰაერმ. დანადგარი)'}] },
+  { id:'ike', name:'იკე', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'},{k:'hb4',t:'heat',l:'გათბ. ქვაბი #4'},{k:'hb5',t:'heat',l:'გათბ. ქვაბი #5'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'},{k:'ahu1',t:'ahu',l:'AHU #1 (ჰაერმ. დანადგარი)'},{k:'ahu2',t:'ahu',l:'AHU #2 (ჰაერმ. დანადგარი)'}] },
+  { id:'conf', name:'დიდი საკონფერენციო', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'kids', name:'ქიდსქლაბი', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'shato', name:'შატო', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'ahu1',t:'ahu',l:'AHU #1 (ჰაერმ. დანადგარი)'},{k:'ahu2',t:'ahu',l:'AHU #2 (ჰაერმ. დანადგარი)'},{k:'ahu3',t:'ahu',l:'AHU #3 (ჰაერმ. დანადგარი)'},{k:'ahu4',t:'ahu',l:'AHU #4 (ჰაერმ. დანადგარი)'}] },
+  { id:'closed', name:'დახურული', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'}] },
+  { id:'jimi', name:'ჯიმი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'}] },
+  { id:'spa', name:'სპა', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'}] },
+  { id:'jazi', name:'ჯაზი', type:'v2', eq:[{k:'ch1',t:'chiller',l:'ჩილერი #1'},{k:'ch2',t:'chiller',l:'ჩილერი #2'},{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hb3',t:'heat',l:'გათბ. ქვაბი #3'}] },
+  { id:'cafe', name:'კაფეტერია + სამრეცხაო', type:'v2', eq:[{k:'hb1',t:'heat',l:'გათბ. ქვაბი #1'},{k:'hb2',t:'heat',l:'გათბ. ქვაბი #2'},{k:'hw1',t:'hot',l:'ცხ. წყლის ქვაბი #1'},{k:'hw2',t:'hot',l:'ცხ. წყლის ქვაბი #2'},{k:'hw3',t:'hot',l:'ცხ. წყლის ქვაბი #3'}] },
+  { id:'shveduri', name:'შვედური', type:'both' },
+  { id:'a',        name:'ა',        type:'both' },
 ];
 
 window.resetInspectPicker = function() {
@@ -2910,12 +2922,24 @@ window.resetInspectPicker = function() {
 function renderObjGrid() {
   const grid = document.getElementById('obj-grid');
   if (!grid) return;
+  const todayStr = (()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;})();
+  const pool = (currentRole === 'admin' || currentRole === 'supervisor') ? allInspections : myInspections;
   grid.innerHTML = INSPECT_OBJECTS.map(o => {
-    const tags = o.type === 'wateronly'
-      ? '<span class="obj-tag water">💧 ცხელი წყალი</span>'
-      : '<span class="obj-tag water">💧 ცხელი წყალი</span><span class="obj-tag cool">❄️ ჩილერი</span>';
+    let tags;
+    if (o.type === 'v2') {
+      const cnt = k => o.eq.filter(u => u.t === k).length;
+      tags = [['chiller','❄️','cool'],['heat','🔥','water'],['hot','💧','water'],['ahu','🌀','cool']]
+        .filter(x => cnt(x[0])).map(x => `<span class="obj-tag ${x[2]}">${x[1]} ${cnt(x[0])}</span>`).join('');
+    } else {
+      tags = o.type === 'wateronly'
+        ? '<span class="obj-tag water">💧 ცხელი წყალი</span>'
+        : '<span class="obj-tag water">💧 ცხელი წყალი</span><span class="obj-tag cool">❄️ ჩილერი</span>';
+    }
+    const today = pool.filter(x => x.objectId === o.id && x.date === todayStr && x.slot);
+    const doneM = today.some(x => x.slot === '07:00-10:00'), doneE = today.some(x => x.slot === '20:00-00:00');
     const last = myInspections.find(x => x.objectId === o.id);
-    const lastTxt = last ? `ბოლო შემოწმება: ${last.date || ''}` : 'ჯერ არ შემოწმებულა';
+    let lastTxt = last ? `ბოლო შემოწმება: ${last.date || ''}` : 'ჯერ არ შემოწმებულა';
+    if (o.type === 'v2') lastTxt = `დღეს: ${doneM ? '✅' : '⬜'} დილა · ${doneE ? '✅' : '⬜'} საღამო`;
     return `<button class="obj-btn" onclick="openInspectForm('${o.id}')">
       <span class="obj-name">${e(o.name)}</span>
       <span class="obj-tags">${tags}</span>
@@ -2999,14 +3023,85 @@ const photoBlockHtml = `<div class="sys-block photo">
   <div class="preview-grid" id="ins-prev"></div>
 </div>`;
 
+const UNIT_META = {
+  chiller:{ icon:'❄️', cls:'cool',  color:'var(--accent2)', title:'ჩილერი' },
+  heat:   { icon:'🔥', cls:'',      color:'#b45309',        title:'გათბობის ქვაბი' },
+  hot:    { icon:'💧', cls:'water', color:'var(--sky)',     title:'ცხელი წყლის ქვაბი' },
+  ahu:    { icon:'🌀', cls:'cool',  color:'var(--purple)',  title:'AHU' },
+};
+const CHILLER_P_MIN = 1.8, CHILLER_P_MAX = 2.3;
+function chip(name, val, cls, label) {
+  return `<label class="chip" data-cls="${cls}"><input type="radio" name="${name}" value="${val}" onchange="inspSel(this)"><span>${label}</span></label>`;
+}
+function unitBlockHtml(u) {
+  const m = UNIT_META[u.t];
+  const num = (id, label, ph, extra) => `<div class="form-group" style="margin:0"><label style="font-size:12px">${label}</label>
+      <input type="number" inputmode="decimal" step="0.1" id="${id}" placeholder="${ph}" ${extra||''}></div>`;
+  let fields = '';
+  if (u.t === 'chiller') {
+    fields = `<div class="unit-grid">
+      ${num(`u-${u.k}-t`,'🌡 წყლის ტემპ. °C','მაგ. 7')}
+      ${num(`u-${u.k}-p`,`📈 წნევა BAR (${CHILLER_P_MIN}–${CHILLER_P_MAX})`,'მაგ. 2.0',`oninput="inspNorm(this)"`)}
+    </div>
+    <div class="form-group" style="margin:12px 0 0"><label style="font-size:12px">🔄 საცირკულაციო ნასოსი</label>
+      <div class="chip-group ins-status">
+        ${chip(`u_${u.k}_pump`,'მუშაობს','sel-green','✅ მუშაობს')}
+        ${chip(`u_${u.k}_pump`,'გათიშულია','sel-red','❌ გათიშულია')}
+      </div></div>
+    <div id="u-${u.k}-hint" class="unit-hint"></div>`;
+  } else if (u.t === 'ahu') {
+    fields = `<div class="unit-grid">${num(`u-${u.k}-t`,'🌡 მიწოდების ტემპ. °C','მაგ. 22')}</div>`;
+  } else {
+    fields = `<div class="unit-grid">
+      ${num(`u-${u.k}-p`,'📈 წყლის წნევა BAR','მაგ. 2.0')}
+      ${num(`u-${u.k}-t`,'🌡 წყლის ტემპ. °C','მაგ. 70')}
+    </div>`;
+  }
+  return `<div class="sys-block ${m.cls}" style="padding:14px 16px;${m.cls?'':'border-left:4px solid var(--warn);'}">
+    <div class="sys-title" style="margin-bottom:10px;color:${m.color}">${m.icon} ${e(u.l)}</div>
+    <div class="form-group" style="margin-bottom:12px">
+      <div class="chip-group ins-status">
+        ${chip(`u_${u.k}_on`,'ჩართულია','sel-green','✅ ჩართულია')}
+        ${chip(`u_${u.k}_on`,'გამორთულია','sel-red','⛔ გამორთულია')}
+      </div>
+    </div>
+    ${fields}
+  </div>`;
+}
+window.inspNorm = function(inp) {
+  const hint = document.getElementById(inp.id.replace(/-p$/, '-hint'));
+  const v = parseFloat(String(inp.value).replace(',', '.'));
+  const out = !isNaN(v) && (v < CHILLER_P_MIN || v > CHILLER_P_MAX);
+  inp.classList.toggle('unit-bad', out);
+  if (hint) hint.textContent = out ? `⚠️ წნევა ნორმის (${CHILLER_P_MIN}–${CHILLER_P_MAX} BAR) გარეთაა` : '';
+};
+function slotBlockHtml() {
+  const def = new Date().getHours() < 14 ? '07:00-10:00' : '20:00-00:00';
+  const ck = v => v === def ? 'checked' : '';
+  return `<div class="sys-block" style="border-left:4px solid var(--accent)">
+    <div class="sys-title">🕒 შემოწმების პერიოდი *</div>
+    <div class="chip-group ins-status">
+      <label class="chip ${def==='07:00-10:00'?'sel-green':''}" data-cls="sel-green"><input type="radio" name="ins-slot" value="07:00-10:00" ${ck('07:00-10:00')} onchange="inspSel(this)"><span>🌅 07:00 – 10:00</span></label>
+      <label class="chip ${def==='20:00-00:00'?'sel-green':''}" data-cls="sel-green"><input type="radio" name="ins-slot" value="20:00-00:00" ${ck('20:00-00:00')} onchange="inspSel(this)"><span>🌙 20:00 – 00:00</span></label>
+    </div>
+  </div>`;
+}
+
 window.openInspectForm = function(objId) {
   const obj = INSPECT_OBJECTS.find(o => o.id === objId);
   if (!obj) return;
   currentInspectObj = obj;
   inspectImgs.forEach(im => URL.revokeObjectURL(im.previewUrl));
   inspectImgs = [];
-  let blocks = boilerBlockHtml() + waterBlockHtml();
-  if (obj.type === 'both') blocks += coolBlockHtml();
+  let blocks;
+  if (obj.type === 'v2') {
+    blocks = slotBlockHtml() + obj.eq.map(unitBlockHtml).join('') +
+      `<div class="sys-block"><div class="form-group" style="margin:0"><label>💬 კომენტარი</label>
+        <textarea id="ins-comment" placeholder="შენიშვნა (სურვილისამებრ)..." style="min-height:60px"></textarea></div></div>`;
+  } else {
+    blocks = boilerBlockHtml() + waterBlockHtml();
+    if (obj.type === 'both') blocks += coolBlockHtml();
+  }
   const host = document.getElementById('inspect-form-host');
   host.innerHTML = `
     <button class="ins-back" onclick="resetInspectPicker()">← ობიექტის შეცვლა</button>
@@ -3048,6 +3143,57 @@ window.submitInspection = async function() {
   if (!obj) { notify('აირჩიეთ ობიექტი', 'error'); return; }
   const getR = n => document.querySelector(`#inspect-form-host input[name="${n}"]:checked`)?.value || null;
   const gv = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+
+  if (obj.type === 'v2') {
+    const slot = getR('ins-slot');
+    if (!slot) { notify('აირჩიეთ შემოწმების პერიოდი', 'error'); return; }
+    const equipment = [];
+    for (const u of obj.eq) {
+      const on = getR(`u_${u.k}_on`);
+      if (!on) { notify(`მიუთითეთ: ${u.l} — ჩართულია თუ არა`, 'error'); return; }
+      const isOn = on === 'ჩართულია';
+      const rd = id => { const el = document.getElementById(id); if (!el || el.value.trim() === '') return null; const n = parseFloat(el.value.replace(',', '.')); return isNaN(n) ? NaN : n; };
+      const pressure = rd(`u-${u.k}-p`), temp = rd(`u-${u.k}-t`);
+      const pump = u.t === 'chiller' ? getR(`u_${u.k}_pump`) : null;
+      if (Number.isNaN(pressure) || Number.isNaN(temp)) { notify(`${u.l}: არასწორი რიცხვი`, 'error'); return; }
+      if (pressure !== null && (pressure < 0 || pressure > 20)) { notify(`${u.l}: წნევა 0–20 BAR უნდა იყოს`, 'error'); return; }
+      if (temp !== null && (temp < -50 || temp > 200)) { notify(`${u.l}: ტემპერატურა არასწორია`, 'error'); return; }
+      if (isOn) {
+        if (u.t !== 'ahu' && pressure === null) { notify(`${u.l}: ჩაწერეთ წნევა`, 'error'); return; }
+        if (temp === null) { notify(`${u.l}: ჩაწერეთ ტემპერატურა`, 'error'); return; }
+        if (u.t === 'chiller' && !pump) { notify(`${u.l}: მიუთითეთ საცირკულაციო ნასოსი`, 'error'); return; }
+      }
+      const row = { key:u.k, kind:u.t, label:u.l, on:isOn };
+      if (pressure !== null) row.pressure = pressure;
+      if (temp !== null) row.temp = temp;
+      if (pump) row.pump = pump;
+      if (u.t === 'chiller' && pressure !== null && (pressure < CHILLER_P_MIN || pressure > CHILLER_P_MAX)) row.pressureOut = true;
+      equipment.push(row);
+    }
+    const snap2 = await getDoc(doc(db, 'users', currentUser.uid));
+    const ud2 = snap2.data();
+    const n2 = new Date();
+    const date2 = `${n2.getFullYear()}-${String(n2.getMonth()+1).padStart(2,'0')}-${String(n2.getDate()).padStart(2,'0')}`;
+    const time2 = `${String(n2.getHours()).padStart(2,'0')}:${String(n2.getMinutes()).padStart(2,'0')}`;
+    try {
+      if (inspectImgs.length) notify('⏳ სურათები იტვირთება...', 'info');
+      const imageUrls2 = [];
+      for (const img of inspectImgs) {
+        const sref = ref(storage, `inspections/${currentUser.uid}/${Date.now()}_${img.name}`);
+        await uploadBytes(sref, img.file);
+        imageUrls2.push({ name:img.name, url:await getDownloadURL(sref) });
+      }
+      await addDoc(collection(db, 'inspections'), {
+        schema:2, objectId:obj.id, objectName:obj.name, type:'v2', slot, equipment,
+        comment:gv('ins-comment'), images:imageUrls2,
+        workerId:currentUser.uid, workerName:ud2.displayName || ud2.name, workerEmail:ud2.email, workerRole:ud2.role,
+        date:date2, time:time2, submittedAt:serverTimestamp()
+      });
+      notify('✓ შემოწმება გაიგზავნა!', 'success');
+      resetInspectPicker();
+    } catch(ex) { notify('შეცდომა: ' + ex.message, 'error'); }
+    return;
+  }
 
   const boilerStatus = getR('boiler-status');
   if (!boilerStatus) { notify('მიუთითეთ საქვაბის მდგომარეობა', 'error'); return; }
@@ -3175,6 +3321,14 @@ function insBadge(status) {
 function inspCard(ins, viewAs) {
   const when = (ins.date || '') + (ins.time ? ' · ' + ins.time : '');
   let badges = '';
+  if (ins.schema === 2) {
+    const eq = ins.equipment || [];
+    const on = eq.filter(u => u.on).length, off = eq.length - on, bad = eq.filter(u => u.pressureOut).length;
+    badges += `<span class="status s-good">🟢 ჩართული ${on}</span>`;
+    if (off) badges += `<span class="status" style="background:var(--surface2);color:var(--text2)">⚪ გამორთული ${off}</span>`;
+    if (bad) badges += `<span class="status s-bad">⚠️ წნევა ნორმის გარეთ ${bad}</span>`;
+    if (ins.slot) badges += `<span class="status" style="background:var(--accent2-dim);color:#4338ca">🕒 ${ins.slot}</span>`;
+  }
   if (ins.boiler) badges += `<span style="font-size:12px">🔥</span>${insBadge(ins.boiler.status)}`;
   if (ins.hotwater) badges += `<span style="font-size:12px">💧</span>${insBadge(ins.hotwater.filled)}`;
   if (ins.cooling)  badges += `<span style="font-size:12px">❄️</span>${insBadge(ins.cooling.status)}`;
@@ -3212,6 +3366,20 @@ window.openInspectModal = function(id) {
     if (sys.comment) r += `<div class="comment-block">${e(sys.comment)}</div>`;
     return r;
   };
+  if (ins.schema === 2) {
+    if (ins.slot) html += `<div class="detail-row"><span class="detail-label">🕒 პერიოდი</span><span>${e(ins.slot)}</span></div>`;
+    const th = 'padding:6px 8px;text-align:left;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border)';
+    const td = 'padding:7px 8px;border-bottom:1px solid var(--surface3);font-size:13px';
+    html += `<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse"><thead><tr>
+      <th style="${th}">აპარატი</th><th style="${th}">სტატუსი</th><th style="${th}">წნევა</th><th style="${th}">ტემპ.</th><th style="${th}">ნასოსი</th></tr></thead><tbody>` +
+      (ins.equipment || []).map(u => `<tr>
+        <td style="${td};font-weight:700">${e(u.label || '')}</td>
+        <td style="${td}">${u.on ? '<span class="status s-good">✅ ჩართულია</span>' : '<span class="status s-bad">⛔ გამორთულია</span>'}</td>
+        <td style="${td};${u.pressureOut ? 'color:#dc2626;font-weight:800' : ''}">${u.pressure != null ? u.pressure + ' BAR' + (u.pressureOut ? ' ⚠️' : '') : '—'}</td>
+        <td style="${td}">${u.temp != null ? u.temp + ' °C' : '—'}</td>
+        <td style="${td}">${u.pump ? insBadge(u.pump) : '—'}</td></tr>`).join('') + `</tbody></table></div>`;
+    if (ins.comment) html += `<div class="comment-block" style="margin-top:10px">${e(ins.comment)}</div>`;
+  }
   html += sysHtml('🔥 საქვაბე', '#b45309', ins.boiler, false);
   html += sysHtml('💧 ცხელი წყალი', 'var(--sky)', ins.hotwater, true);
   html += sysHtml('❄️ გაგრილება / ჩილერი', 'var(--accent2)', ins.cooling, false);
@@ -3245,9 +3413,21 @@ window.exportInspectCSV = function() {
       w.filled||'', w.pump||'', w.comment||'',
       c.status||'', c.pumps||'', c.expander||'', c.comment||''];
   });
-  const ws = XLSX.utils.aoa_to_sheet([hdr, ...rows]);
+  const legacyList = list.filter(x => x.schema !== 2);
+  const v2List = list.filter(x => x.schema === 2);
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'საქვაბე შემოწმება');
+  if (legacyList.length || !v2List.length) {
+    const ws = XLSX.utils.aoa_to_sheet([hdr, ...rows.filter((r, i) => list[i].schema !== 2)]);
+    XLSX.utils.book_append_sheet(wb, ws, 'საქვაბე შემოწმება');
+  }
+  if (v2List.length) {
+    const h2 = ['ობიექტი','თარიღი','პერიოდი','დრო','თანამშრომელი','აპარატი','ჩართულია','წნევა (BAR)','ტემპერატურა (°C)','საცირკულაციო ნასოსი','წნევა ნორმის გარეთ','კომენტარი'];
+    const r2 = [];
+    v2List.forEach(x => (x.equipment || []).forEach(u => r2.push([
+      x.objectName||'', x.date||'', x.slot||'', x.time||'', x.workerName||'', u.label||'',
+      u.on ? 'კი' : 'არა', u.pressure ?? '', u.temp ?? '', u.pump || '', u.pressureOut ? 'კი' : '', x.comment||''])));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([h2, ...r2]), 'აპარატების მონაცემები');
+  }
   XLSX.writeFile(wb, `saqvabis_shemowmebebi_${new Date().toISOString().slice(0,10)}.xlsx`);
   notify('✓ Excel ჩამოიტვირთა!', 'success');
 };
