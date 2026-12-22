@@ -132,6 +132,10 @@ function stLabel(v) {
 // ── HTML builder — საქვაბის შემოწმება ────────────────────
 function buildInspectionsHtml(title, list, periodLabel) {
   const total = list.length;
+  const v2 = list.filter(x => x.schema === 2);
+  const pressureOut = v2.reduce((n, x) => n + (x.equipment || []).filter(u => u.pressureOut).length, 0);
+  const unitsOff = v2.reduce((n, x) => n + (x.equipment || []).filter(u => !u.on).length, 0);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const boilerIssue = list.filter(x => x.boiler && x.boiler.status !== 'მუშაობს').length;
   const waterOff = list.filter(x => x.hotwater && x.hotwater.filled === 'გათიშულია').length;
   const chillerIssue = list.filter(x => x.cooling && x.cooling.status !== 'მუშაობს').length;
@@ -149,6 +153,24 @@ function buildInspectionsHtml(title, list, periodLabel) {
 
   const cell = v => `<td style="padding:9px 12px;border:1px solid #e5e7eb">${v}</td>`;
   const rows = list.map((x, i) => {
+    if (x.schema === 2) {
+      const units = (x.equipment || []).map(u => {
+        const st = u.on ? '✅' : '⛔';
+        const bits = [];
+        if (u.pressure != null) bits.push(`<span style="${u.pressureOut ? 'color:#dc2626;font-weight:700' : ''}">${u.pressure} BAR${u.pressureOut ? ' ⚠️' : ''}</span>`);
+        if (u.temp != null) bits.push(`${u.temp} °C`);
+        if (u.pump) bits.push(`ნასოსი: ${stLabel(u.pump)}`);
+        return `<div style="margin:2px 0"><strong>${esc(u.label)}</strong> ${st}${bits.length ? ' · ' + bits.join(' · ') : (u.on ? '' : ' გამორთულია')}</div>`;
+      }).join('');
+      return `<tr style="background:${i%2===0?'#f9fafb':'#fff'}">
+        ${cell(i+1)}
+        ${cell(`<strong>${esc(x.objectName||'—')}</strong>`)}
+        ${cell(esc(x.workerName||'—'))}
+        ${cell(`${x.date||'—'} ${x.time||''}<br><span style="color:#6b7280;font-size:11px">${esc(x.slot||'')}</span>`)}
+        <td colspan="6" style="padding:9px 12px;border:1px solid #e5e7eb;font-size:12px">${units}</td>
+        ${cell(esc(x.comment||'—'))}
+      </tr>`;
+    }
     const b = x.boiler || {}, h = x.hotwater || {}, c = x.cooling || {};
     const comments = [b.comment, h.comment, c.comment].filter(Boolean).join(' · ') || '—';
     return `<tr style="background:${i%2===0?'#f9fafb':'#fff'}">
@@ -177,6 +199,8 @@ function buildInspectionsHtml(title, list, periodLabel) {
       ${box(waterOff,'💧 წყალი გათიშული','#fee2e2','#991b1b')}
       ${box(chillerIssue,'❄️ ჩილერი პრობლემა','#fef3c7','#92400e')}
       ${box(faults,'🔧 ტუმბო/ბალონი ხარვეზი','#fee2e2','#991b1b')}
+      ${v2.length ? box(pressureOut,'⚠️ ჩილერის წნევა ნორმის გარეთ','#fee2e2','#991b1b') : ''}
+      ${v2.length ? box(unitsOff,'⛔ გამორთული აპარატი','#f1f5f9','#334155') : ''}
     </tr></table>
     ${total > 0 ? `
     <table style="width:100%;border-collapse:collapse;font-size:13px">
