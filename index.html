@@ -1351,10 +1351,11 @@ window.submitWork = async function() {
   if (!cat) { notify('კატეგორია სავალდებულოა', 'error'); return; }
   if (!res) { notify('შედეგი სავალდებულოა', 'error'); return; }
 
-  const snap = await getDoc(doc(db, 'users', currentUser.uid));
-  const userData = snap.data();
-
+  if (window.__workBusy) return;
+  window.__workBusy = true;
   try {
+    const snap = await getDoc(doc(db, 'users', currentUser.uid));
+    const userData = snap.data();
     // Upload images to Firebase Storage
     notify('⏳ სურათები იტვირთება...', 'info');
     const imageUrls = [];
@@ -1397,11 +1398,18 @@ window.submitWork = async function() {
       el.classList.remove('sel-blue','sel-green','sel-red','sel-yellow')
     );
     chipState.cat = null; chipState.res = null;
+    // radio-ების მონიშვნა და ფაილის ველი უნდა გასუფთავდეს, თორემ იგივე არჩევანი ხელახლა აღარ მუშაობს
+    document.querySelectorAll('input[name="w-cat"],input[name="w-res"]').forEach(r => { r.checked = false; });
+    const fi = document.getElementById('fi'); if (fi) fi.value = '';
     imgs.forEach(im => URL.revokeObjectURL(im.previewUrl));
     imgs = []; renderPrev();
+    try { toggleBoilerFlow(); } catch(_) {}
+    window.scrollTo({ top:0, behavior:'auto' });
     notify('✓ სამუშაო გაიგზავნა!', 'success');
   } catch(e) {
     notify('შეცდომა: ' + e.message, 'error');
+  } finally {
+    window.__workBusy = false;
   }
 };
 
@@ -2009,7 +2017,8 @@ window.resetExhaustPicker = function() {
   if (host) { host.style.display = 'none'; host.innerHTML = ''; }
   const picker = document.getElementById('exhaust-picker');
   if (picker) picker.style.display = 'block';
-  renderExhaustObjGrid();
+  try { renderExhaustObjGrid(); } catch(err) { console.error(err); }
+  window.scrollTo({ top:0, behavior:'auto' });
 };
 
 function renderExhaustObjGrid() {
